@@ -4,11 +4,31 @@ import {
   IsNumber,
   IsPhoneNumber,
   IsString,
+  IsDateString,
+  IsOptional,
 } from 'class-validator';
+import { EmployeeStatus } from '../entities/employee.entity';
+
 export class CreateEmployeeDto {
   @IsString()
   @IsNotEmpty()
-  name: string;
+  first_name: string;
+
+  @IsString()
+  @IsNotEmpty()
+  last_name: string;
+
+  @IsString()
+  @IsNotEmpty()
+  gender: string;
+
+  @IsDateString()
+  @IsNotEmpty()
+  date_of_birth: string;
+
+  @IsString()
+  @IsNotEmpty()
+  cnic: string;
 
   @IsEmail()
   @IsNotEmpty()
@@ -18,11 +38,23 @@ export class CreateEmployeeDto {
   @IsNotEmpty()
   phone: string;
 
+  @IsDateString()
+  @IsNotEmpty()
+  hire_date: string;
+
   @IsString()
   @IsNotEmpty()
-  address: string;
+  status: EmployeeStatus;
 
   @IsNumber()
-  @IsNotEmpty()
-  department_id: number;
+  @IsOptional()
+  department_id?: number;
+
+  @IsNumber()
+  @IsOptional()
+  designation_id?: number;
+
+  @IsNumber()
+  @IsOptional()
+  supervisor_id?: number;
 }

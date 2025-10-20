@@ -1,5 +1,11 @@
-import { Employee } from 'src/modules/employees/entities/employee.entity';
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 
 @Entity()
 export class Department {
@@ -9,11 +15,15 @@ export class Department {
   @Column()
   name: string;
 
-  @Column()
+  @Column({ type: 'text', nullable: true })
   description: string;
 
-  @OneToMany(() => Employee, (employee) => employee.department, {
-    cascade: true,
-  })
-  employees: Employee[];
+  @OneToMany('Employee', 'department')
+  employees: any[];
+
+  @CreateDateColumn()
+  created_at: Date;
+
+  @UpdateDateColumn()
+  updated_at: Date;
 }
