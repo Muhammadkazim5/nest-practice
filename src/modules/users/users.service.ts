@@ -56,7 +56,9 @@ export class UsersService {
     });
 
     if (!user) {
-      throw new NotFoundException(`User for employee ID ${employeeId} not found`);
+      throw new NotFoundException(
+        `User for employee ID ${employeeId} not found`,
+      );
     }
 
     return user;

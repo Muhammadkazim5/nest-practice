@@ -13,7 +13,12 @@ async function bootstrap() {
       transform: true,
     }),
   );
-
-  await app.listen(process.env.PORT ?? 3000);
+  app.enableCors({
+    origin: 'http://localhost:5173', // or a function/array for multiple origins
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true, // only if you use cookies/Authorization with credentials
+  });
+  await app.listen(process.env.PORT ?? 3005);
 }
 void bootstrap();
